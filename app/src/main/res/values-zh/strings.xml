@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">Sesame</string>
+    <string name="app_name">Clone Phone</string>
     <string name="action_run">执行</string>
     <string name="action_running">执行中…</string>
     <string name="action_running_elapsed">执行中 · %1$02d:%2$02d</string>
@@ -419,7 +419,7 @@
     <!-- 运行状态通知：前台服务让攻击进程在 KernelSU 管理器切到前台时不被冻结。 -->
     <string name="run_notif_channel_name">运行状态</string>
     <string name="run_notif_channel_description">攻击进度与结果</string>
-    <string name="run_notif_running_title">Sesame 正在运行</string>
+    <string name="run_notif_running_title">Clone Phone 正在运行</string>
     <string name="run_notif_running_text">攻击进行中，请保持应用在前台。</string>
     <string name="run_notif_success_title">Root 已就绪</string>
     <string name="run_notif_success_text_ghostlock">KernelSU 已加载，SELinux 已恢复。</string>

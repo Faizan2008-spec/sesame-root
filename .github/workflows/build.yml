@@ -6,9 +6,11 @@ on:
       - "**.md"
     branches:
       - main
+      - document
   pull_request:
     branches:
       - main
+      - document
   workflow_dispatch:
 
 concurrency:
@@ -101,6 +103,12 @@ jobs:
 
       - name: Rename Release APK
         run: mv build/app/outputs/apk/release/*.apk GhostLock-release.apk
+
+      - name: Verify Release APK metadata
+        run: |
+          BUILD_TOOLS=$(ls -d "${ANDROID_HOME}/build-tools"/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/aapt2" dump badging GhostLock-release.apk | grep -E '^(package:|application-label|application-icon|launchable-activity)'
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs GhostLock-release.apk
 
       - name: Prepare extractor binaries
         run: |
