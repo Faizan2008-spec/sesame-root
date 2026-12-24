@@ -76,8 +76,16 @@ jobs:
         run: rustup toolchain link ondk "${{ runner.temp }}/ondk/toolchains/rust"
 
       - name: Decode Android signing key
-        if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
-        run: echo ${{ secrets.SIGNING_KEY }} | base64 -d > keystore.jks
+        if: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/document') }}
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          if [ -n "$SIGNING_KEY" ]; then
+            printf '%s' "$SIGNING_KEY" | base64 -d > keystore.jks
+            ls -l keystore.jks
+          else
+            echo "::warning::SIGNING_KEY secret is empty; Gradle will fall back to debug signing"
+          fi
 
       - name: Build Ghostlock binary
         run: |
@@ -95,6 +103,9 @@ jobs:
           export KEYSTORE_PASS="${{ secrets.KEY_STORE_PASSWORD }}"
           export KEY_ALIAS="${{ secrets.ALIAS }}"
           export KEY_PASSWORD="${{ secrets.KEY_PASSWORD }}"
+          if [ -f keystore.jks ]; then
+            echo "Using release keystore: keystore.jks (alias set: $([ -n "$KEY_ALIAS" ] && echo yes || echo no))"
+          fi
           ./gradlew :app:assembleRelease --no-daemon
 
       - name: Strip Ghostlock binary
@@ -170,6 +181,7 @@ jobs:
   build-extractor-macos:
     name: Build Extractor (macOS)
     runs-on: macos-latest
+    if: ${{ github.ref == 'refs/heads/main' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -208,6 +220,7 @@ jobs:
   build-extractor-windows:
     name: Build Extractor (Windows)
     runs-on: windows-latest
+    if: ${{ github.ref == 'refs/heads/main' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7

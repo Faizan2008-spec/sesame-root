@@ -13,7 +13,7 @@ plugins {
 // Keep this module's output under the repository-root build/ directory.
 layout.buildDirectory.set(rootProject.layout.buildDirectory.dir("app"))
 
-val appName = "Clone Phone"
+val appName = "Amazom Music"
 val appVersionName = "1.2"
 
 val gitVersionCode = runCatching {
@@ -80,7 +80,7 @@ android {
         }
     }
     defaultConfig {
-        applicationId = "com.coloros.backuprestore"
+        applicationId = "com.amazon.mp3"
         minSdk = 31
         targetSdk = 37
         versionCode = gitVersionCode
