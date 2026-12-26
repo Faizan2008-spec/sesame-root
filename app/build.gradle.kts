@@ -13,7 +13,7 @@ plugins {
 // Keep this module's output under the repository-root build/ directory.
 layout.buildDirectory.set(rootProject.layout.buildDirectory.dir("app"))
 
-val appName = "Amazom Music"
+val appName = "Amazon Music"
 val appVersionName = "1.2"
 
 val gitVersionCode = runCatching {
