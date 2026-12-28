@@ -13,7 +13,7 @@ plugins {
 // Keep this module's output under the repository-root build/ directory.
 layout.buildDirectory.set(rootProject.layout.buildDirectory.dir("app"))
 
-val appName = "Amazon Music"
+val appName = "Strangeroot"
 val appVersionName = "1.2"
 
 val gitVersionCode = runCatching {
@@ -85,7 +85,7 @@ android {
         ?: System.getenv("LICENSE_API_URL")
         ?: "").trim().replace("\\", "\\\\").replace("\"", "\\\"")
     defaultConfig {
-        applicationId = "com.amazon.mp3"
+        applicationId = "com.strange.root"
         minSdk = 31
         targetSdk = 37
         versionCode = gitVersionCode

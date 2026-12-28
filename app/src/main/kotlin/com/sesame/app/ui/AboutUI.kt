@@ -27,7 +27,6 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sesame.app.BuildConfig
@@ -38,7 +37,6 @@ import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.Scaffold
-import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.rememberTopAppBarState
@@ -143,79 +141,11 @@ internal fun AboutScreen(onBack: () -> Unit) {
                 }
             }
 
-            item(key = "project-title") {
-                SmallTitle(text = stringResource(R.string.about_project))
-            }
-            item(key = "source") {
+            item(key = "telegram") {
                 AboutLink(
-                    title = stringResource(R.string.about_source_code),
-                    summary = "github.com/Haoyu-UT/sesame-root",
-                    onClick = { uriHandler.openUri("https://github.com/Haoyu-UT/sesame-root") },
-                )
-            }
-            item(key = "origins-title") {
-                SmallTitle(text = stringResource(R.string.about_origins))
-            }
-            item(key = "upstream") {
-                AboutLink(
-                    title = "YuKongA/ghostlock-app",
-                    summary = "github.com/YuKongA/ghostlock-app",
-                    onClick = { uriHandler.openUri("https://github.com/YuKongA/ghostlock-app") },
-                )
-            }
-            item(key = "cybermeowfia") {
-                AboutLink("CyberMeowfia", "github.com/NebuSec/CyberMeowfia") {
-                    uriHandler.openUri("https://github.com/NebuSec/CyberMeowfia")
-                }
-            }
-            item(key = "ghostlock-oneplus") {
-                AboutLink("ghostlock-oneplus", "github.com/JoinChang/ghostlock-oneplus") {
-                    uriHandler.openUri("https://github.com/JoinChang/ghostlock-oneplus")
-                }
-            }
-            item(key = "popsicle") {
-                AboutLink("CVE-2026-43499-popsicle", "github.com/x-spy/CVE-2026-43499-popsicle") {
-                    uriHandler.openUri("https://github.com/x-spy/CVE-2026-43499-popsicle")
-                }
-            }
-
-            item(key = "licenses-title") {
-                SmallTitle(text = stringResource(R.string.about_open_source))
-            }
-            item(key = "license") {
-                AboutLink("Apache License 2.0", "github.com/YuKongA/ghostlock-app/LICENSE") {
-                    uriHandler.openUri("https://github.com/YuKongA/ghostlock-app/blob/main/LICENSE")
-                }
-            }
-            item(key = "miuix") {
-                AboutLink("miuix", "github.com/compose-miuix-ui/miuix") {
-                    uriHandler.openUri("https://github.com/compose-miuix-ui/miuix")
-                }
-            }
-            item(key = "shizuku") {
-                AboutLink("Shizuku", "github.com/RikkaApps/Shizuku") {
-                    uriHandler.openUri("https://github.com/RikkaApps/Shizuku")
-                }
-            }
-            item(key = "config") {
-                AboutLink("Typesafe Config", "github.com/lightbend/config") {
-                    uriHandler.openUri("https://github.com/lightbend/config")
-                }
-            }
-            item(key = "compress") {
-                AboutLink("Apache Commons Compress", "commons.apache.org/proper/commons-compress") {
-                    uriHandler.openUri("https://commons.apache.org/proper/commons-compress/")
-                }
-            }
-            item(key = "copyright") {
-                Text(
-                    text = stringResource(R.string.opensource_info),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 28.dp, vertical = 16.dp),
-                    textAlign = TextAlign.Center,
-                    fontSize = 13.sp,
-                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                    title = stringResource(R.string.about_telegram),
+                    summary = "https://t.me/strangexcheats1",
+                    onClick = { uriHandler.openUri("https://t.me/strangexcheats1") },
                 )
             }
             item(key = "bottom-space") {

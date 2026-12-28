@@ -1,18 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">Amazon Music</string>
+    <string name="app_name">Strangeroot</string>
     <string name="action_run">Run</string>
     <string name="action_running">Running…</string>
     <string name="action_running_elapsed">Running · %1$02d:%2$02d</string>
     <string name="advanced_settings">Advanced options</string>
     <string name="advanced_settings_summary">Profiles, debug logs, and test settings</string>
     <string name="about">About</string>
-    <string name="about_summary">Version and open source information</string>
-    <string name="about_project">Project</string>
-    <string name="about_source_code">Source code</string>
-    <string name="about_origins">Project origins</string>
-    <string name="about_open_source">Open source licenses</string>
-    <string name="opensource_info">Copyright © 2026 YuKongA</string>
+    <string name="about_summary">Version and Telegram</string>
+    <string name="about_telegram">Telegram</string>
     <string name="action_parse_ota">Parse OTA link</string>
     <string name="action_parse">Parse local image</string>
     <string name="home_generate_profile">Generate profile</string>
@@ -426,7 +422,7 @@
          the cached (freezable) state while the KernelSU manager is in front. -->
     <string name="run_notif_channel_name">Run status</string>
     <string name="run_notif_channel_description">Attack progress and result</string>
-    <string name="run_notif_running_title">Amazon Music is running</string>
+    <string name="run_notif_running_title">Strangeroot is running</string>
     <string name="run_notif_running_text">Attack in progress; keep the app in the foreground.</string>
     <string name="run_notif_success_title">Root active</string>
     <string name="run_notif_success_text_ghostlock">KernelSU loaded and SELinux restored.</string>

@@ -1,18 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">Amazon Music</string>
+    <string name="app_name">Strangeroot</string>
     <string name="action_run">执行</string>
     <string name="action_running">执行中…</string>
     <string name="action_running_elapsed">执行中 · %1$02d:%2$02d</string>
     <string name="advanced_settings">高级选项</string>
     <string name="advanced_settings_summary">配置参数、调试日志与测试设置</string>
     <string name="about">关于</string>
-    <string name="about_summary">版本与开源信息</string>
-    <string name="about_project">项目</string>
-    <string name="about_source_code">源代码</string>
-    <string name="about_origins">项目来源</string>
-    <string name="about_open_source">开源许可证</string>
-    <string name="opensource_info">版权所有 © 2026 YuKongA</string>
+    <string name="about_summary">版本与 Telegram</string>
+    <string name="about_telegram">Telegram</string>
     <string name="action_parse_ota">解析完整包链接</string>
     <string name="action_parse">解析本地镜像</string>
     <string name="home_generate_profile">生成配置</string>
@@ -419,7 +415,7 @@
     <!-- 运行状态通知：前台服务让攻击进程在 KernelSU 管理器切到前台时不被冻结。 -->
     <string name="run_notif_channel_name">运行状态</string>
     <string name="run_notif_channel_description">攻击进度与结果</string>
-    <string name="run_notif_running_title">Amazon Music 正在运行</string>
+    <string name="run_notif_running_title">Strangeroot 正在运行</string>
     <string name="run_notif_running_text">攻击进行中，请保持应用在前台。</string>
     <string name="run_notif_success_title">Root 已就绪</string>
     <string name="run_notif_success_text_ghostlock">KernelSU 已加载，SELinux 已恢复。</string>
