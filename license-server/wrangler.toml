@@ -1,0 +1,12 @@
+name = "sesame-license-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Replace the id below after running:
+#   pnpm exec wrangler kv namespace create LICENSES
+[[kv_namespaces]]
+binding = "LICENSES"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# Store ADMIN_TOKEN as a secret (NEVER put it in wrangler.toml or git):
+#   pnpm exec wrangler secret put ADMIN_TOKEN

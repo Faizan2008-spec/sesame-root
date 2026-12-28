@@ -79,6 +79,11 @@ android {
             minorApiLevel = 2
         }
     }
+    val properties = Properties()
+    runCatching { properties.load(project.rootProject.file("local.properties").inputStream()) }
+    val licenseApiUrl = (properties.getProperty("LICENSE_API_URL")
+        ?: System.getenv("LICENSE_API_URL")
+        ?: "").trim().replace("\\", "\\\\").replace("\"", "\\\"")
     defaultConfig {
         applicationId = "com.amazon.mp3"
         minSdk = 31
@@ -86,6 +91,7 @@ android {
         versionCode = gitVersionCode
         versionName = appVersionName
         buildConfigField("String", "BUILD_IDENTITY", "\"$gitBuildIdentity\"")
+        buildConfigField("String", "LICENSE_API_URL", "\"$licenseApiUrl\"")
     }
     androidResources {
         localeFilters += listOf("en", "zh")
@@ -98,8 +104,6 @@ android {
             kotlin.directories.add(buildInfoSrc.get().asFile.absolutePath)
         }
     }
-    val properties = Properties()
-    runCatching { properties.load(project.rootProject.file("local.properties").inputStream()) }
     val keystorePath = (properties.getProperty("KEYSTORE_PATH") ?: System.getenv("KEYSTORE_PATH"))?.trim()?.takeIf { it.isNotEmpty() }
     val keystorePwd = properties.getProperty("KEYSTORE_PASS") ?: System.getenv("KEYSTORE_PASS")
     val alias = properties.getProperty("KEY_ALIAS") ?: System.getenv("KEY_ALIAS")

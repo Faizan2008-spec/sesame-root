@@ -29,8 +29,15 @@ import com.sesame.app.GhostlockApplication
 import com.sesame.app.BuildConfig
 import com.sesame.app.R
 import com.sesame.app.data.ManagerScanner
+import com.sesame.app.license.LicensePhase
 
 class MainActivity : ComponentActivity() {
+    private val licenseManager by lazy {
+        (application as GhostlockApplication).licenseManager
+    }
+
+    private var appInitialized = false
+
     private val viewModel by viewModels<GhostlockViewModel> {
         viewModelFactory {
             initializer {
@@ -101,6 +108,35 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        licenseManager.verifyOnLaunch()
+        setContent {
+            val licenseState by licenseManager.state.collectAsStateWithLifecycle()
+            LaunchedEffect(licenseState.phase) {
+                if (licenseState.phase == LicensePhase.Unlocked) {
+                    ensureAppInitialized()
+                }
+            }
+            if (licenseState.phase == LicensePhase.Unlocked) {
+                GhostlockRoute(viewModel, ::handleEffect)
+            } else {
+                LicenseGateScreen(
+                    state = licenseState,
+                    onKeyChange = licenseManager::onKeyInputChange,
+                    onVerifyClick = licenseManager::submitKey,
+                    onCopyDeviceId = { deviceId ->
+                        getSystemService(ClipboardManager::class.java)
+                            ?.setPrimaryClip(ClipData.newPlainText("device-id", deviceId))
+                        Toast.makeText(this, R.string.license_device_id_copied, Toast.LENGTH_SHORT).show()
+                    },
+                )
+            }
+        }
+        setupSystemBars()
+    }
+
+    private fun ensureAppInitialized() {
+        if (appInitialized) return
+        appInitialized = true
         viewModel.initialize()
         handleSendIntent(intent)
         /* Debug-only: `am start --ez probe_check true` runs the DirtyFrag
@@ -139,24 +175,24 @@ class MainActivity : ComponentActivity() {
         if (BuildConfig.DEBUG && intent?.hasExtra("scan_test") == true) {
             viewModel.runManagerScanCheck()
         }
-        setContent {
-            GhostlockRoute(viewModel, ::handleEffect)
-        }
-        setupSystemBars()
     }
 
     override fun onResume() {
         super.onResume()
-        viewModel.refreshAccessStatus()
-        /* Returning from About phone is how the Developer-options gate ends;
-         * the report screen advances to the generation instructions. */
-        viewModel.onReportResumed()
+        if (appInitialized) {
+            viewModel.refreshAccessStatus()
+            /* Returning from About phone is how the Developer-options gate ends;
+             * the report screen advances to the generation instructions. */
+            viewModel.onReportResumed()
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        handleSendIntent(intent)
+        if (appInitialized) {
+            handleSendIntent(intent)
+        }
     }
 
     /** "Share" from the system bugreport notification lands here. */

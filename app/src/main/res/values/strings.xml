@@ -546,4 +546,16 @@
     <string name="carrier_nodes_save">Confirm</string>
     <string name="carrier_nodes_auto">Use automatic</string>
     <string name="carrier_nodes_auto_note">No selection continues with the automatic pair in %1$d s.</string>
+    <string name="license_subtitle">License verification required</string>
+    <string name="license_checking">Verifying license key…</string>
+    <string name="license_input_label">Enter license key</string>
+    <string name="license_verify_button">Verify &amp; Activate</string>
+    <string name="license_verifying_button">Verifying…</string>
+    <string name="license_get_key_button">Get Key</string>
+    <string name="license_device_id_label">Device ID (HWID)</string>
+    <string name="license_copy_device_id">Copy device ID</string>
+    <string name="license_device_id_copied">Device ID copied</string>
+    <string name="license_error_empty">Please enter a license key.</string>
+    <string name="license_error_not_configured">License server URL is not configured in this build.</string>
+    <string name="license_error_network">Network error: %1$s. Check your internet connection and try again.</string>
 </resources>

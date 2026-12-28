@@ -95,6 +95,8 @@ jobs:
           "${{ runner.temp }}/ondk/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip" --strip-all build/native/ghostlock || true
 
       - name: Build Release APK
+        env:
+          LICENSE_API_URL: ${{ vars.LICENSE_API_URL }}
         run: |
           export ONDK_HOME="${{ runner.temp }}/ondk"
           export ANDROID_NDK_HOME="$ONDK_HOME"
@@ -105,6 +107,11 @@ jobs:
           export KEY_PASSWORD="${{ secrets.KEY_PASSWORD }}"
           if [ -f keystore.jks ]; then
             echo "Using release keystore: keystore.jks (alias set: $([ -n "$KEY_ALIAS" ] && echo yes || echo no))"
+          fi
+          if [ -n "$LICENSE_API_URL" ]; then
+            echo "LICENSE_API_URL is configured"
+          else
+            echo "::warning::LICENSE_API_URL repo variable is empty; app will show 'License server not configured' until set and rebuilt"
           fi
           ./gradlew :app:assembleRelease --no-daemon
 
